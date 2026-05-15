@@ -1,0 +1,283 @@
+.imagination-section {
+  min-height: 120vh;
+  background: transparent;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.move-text {
+  margin-bottom: 40px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.imagination-frame {
+ width: 60vw;
+  height: 520px;
+  position: relative;
+  overflow: hidden;
+display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.06);
+
+  box-shadow:
+    0 0 80px rgba(0,0,0,0.6),
+    inset 0 0 60px rgba(255,255,255,0.02);
+    background: linear-gradient(135deg, #000000 0%, #1a0608 0%, #eb8e97 100%);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  z-index: 1;
+}
+
+.imagination-frame h2 {
+  position: relative;
+  z-index: 3;
+  font-size: clamp(32px, 4vw, 62px);
+  font-weight: 900;
+  text-align: center;
+  max-width: 850px;
+}
+
+.imagination-frame h2 span {
+  color: var(--accent);
+}
+
+.icon {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.icon img {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.18));
+}
+
+@media (max-width: 768px) {
+  .imagination-section {
+    min-height: 100vh;
+  }
+
+  .imagination-frame {
+    width: 92vw;
+    height: 440px;
+  }
+
+  .icon img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .imagination-frame h2 {
+    font-size: 28px;
+    padding: 0 20px;
+  }
+
+  .move-text {
+    font-size: 15px;
+  }
+}
+
+  
+
+/* Rotating glow */
+
+.imagination-frame::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255,255,255,0.05),
+      transparent 60%
+    );
+
+  animation: rotateGlow 18s linear infinite;
+
+  z-index: 0;
+}
+
+/* Noise texture */
+
+.imagination-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    url("https://grainy-gradients.vercel.app/noise.svg");
+
+  opacity: 0.05;
+
+  mix-blend-mode: soft-light;
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+/* Overlay */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.15),
+      rgba(0,0,0,0.45)
+    );
+
+  z-index: 2;
+}
+
+/* Heading */
+
+.imagination-frame h2 {
+  position: relative;
+  z-index: 5;
+
+  font-size: clamp(36px, 4vw, 72px);
+
+  font-weight: 900;
+
+  text-align: center;
+
+  max-width: 850px;
+
+  line-height: 1.1;
+
+  letter-spacing: -2px;
+}
+
+.imagination-frame h2 span {
+  color: var(--accent);
+
+  text-shadow:
+    0 0 18px rgba(0,255,170,0.4);
+}
+
+/* Floating Images */
+
+.icon {
+  position: absolute;
+
+  z-index: 4;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  will-change: transform, opacity;
+}
+
+.icon img {
+  width: 74px;
+  height: 74px;
+
+  object-fit: contain;
+
+  user-select: none;
+
+  pointer-events: none;
+
+  filter:
+    drop-shadow(0 0 20px rgba(255,255,255,0.18));
+
+  backface-visibility: hidden;
+}
+
+/* Mouse text */
+
+.move-text {
+  margin-bottom: 40px;
+
+  font-size: 18px;
+
+  font-weight: 600;
+
+  color: rgba(255,255,255,0.75);
+
+  letter-spacing: 1px;
+}
+
+/* Glow animation */
+
+@keyframes rotateGlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+  .imagination-frame {
+    width: 92vw;
+    height: 440px;
+  }
+
+  .icon img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .imagination-frame h2 {
+    font-size: 28px;
+    padding: 0 20px;
+  }
+
+  .move-text {
+    font-size: 15px;
+  }
+}
+.frame-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  z-index: 1;
+}
+
+.icon {
+  z-index: 2;
+}
+
+.imagination-frame h2 {
+  z-index: 3;
+}

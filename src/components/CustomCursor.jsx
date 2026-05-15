@@ -1,68 +1,85 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from "react";
+import "./CustomCursor.css";
 
 export default function CustomCursor() {
-  const dot = useRef(null)
-  const ring = useRef(null)
-  const mouse = useRef({ x: 0, y: 0 })
-  const pos = useRef({ x: 0, y: 0 })
-  const ringPos = useRef({ x: 0, y: 0 })
+  const dotsRef = useRef([]);
 
   useEffect(() => {
-    const onMouseMove = (e) => {
-      mouse.current = { x: e.clientX, y: e.clientY }
-    }
+    const TRAIL = 18;
 
-    const onMouseOver = (e) => {
-      const target = e.target
-      if (target.closest('a, button, .project-card, .about-card, .social-link, .btn-primary')) {
-        dot.current?.classList.add('hovering')
-        ring.current?.classList.add('hovering')
-      }
-    }
+    const positions = Array.from({ length: TRAIL }, () => ({
+      x: -100,
+      y: -100,
+    }));
 
-    const onMouseOut = (e) => {
-      const target = e.target
-      if (target.closest('a, button, .project-card, .about-card, .social-link, .btn-primary')) {
-        dot.current?.classList.remove('hovering')
-        ring.current?.classList.remove('hovering')
-      }
-    }
+    let mouseX = -100;
+    let mouseY = -100;
 
-    window.addEventListener('mousemove', onMouseMove)
-    document.addEventListener('mouseover', onMouseOver)
-    document.addEventListener('mouseout', onMouseOut)
+    const lerp = (a, b, t) => a + (b - a) * t;
 
-    let raf
+    const move = (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    };
+
+    window.addEventListener("mousemove", move);
+
+    let frame;
+
     const animate = () => {
-      pos.current.x += (mouse.current.x - pos.current.x) * 0.15
-      pos.current.y += (mouse.current.y - pos.current.y) * 0.15
-      ringPos.current.x += (mouse.current.x - ringPos.current.x) * 0.08
-      ringPos.current.y += (mouse.current.y - ringPos.current.y) * 0.08
+      positions[0].x = lerp(positions[0].x, mouseX, 0.22);
+      positions[0].y = lerp(positions[0].y, mouseY, 0.22);
 
-      if (dot.current) {
-        dot.current.style.left = `${pos.current.x}px`
-        dot.current.style.top = `${pos.current.y}px`
+      for (let i = 1; i < TRAIL; i++) {
+        positions[i].x = lerp(
+          positions[i].x,
+          positions[i - 1].x,
+          0.32
+        );
+
+        positions[i].y = lerp(
+          positions[i].y,
+          positions[i - 1].y,
+          0.32
+        );
       }
-      if (ring.current) {
-        ring.current.style.left = `${ringPos.current.x}px`
-        ring.current.style.top = `${ringPos.current.y}px`
-      }
-      raf = requestAnimationFrame(animate)
-    }
-    animate()
+
+      dotsRef.current.forEach((dot, i) => {
+        if (!dot) return;
+
+        const ratio = 1 - i / TRAIL;
+
+        const size = Math.max(3, 18 * ratio * ratio);
+
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+
+        dot.style.opacity = ratio * ratio;
+
+        dot.style.left = `${positions[i].x}px`;
+        dot.style.top = `${positions[i].y}px`;
+      });
+
+      frame = requestAnimationFrame(animate);
+    };
+
+    animate();
 
     return () => {
-      window.removeEventListener('mousemove', onMouseMove)
-      document.removeEventListener('mouseover', onMouseOver)
-      document.removeEventListener('mouseout', onMouseOut)
-      cancelAnimationFrame(raf)
-    }
-  }, [])
+      window.removeEventListener("mousemove", move);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
     <>
-      <div ref={dot} className="cursor-dot" />
-      <div ref={ring} className="cursor-ring" />
+      {Array.from({ length: 18 }).map((_, i) => (
+        <div
+          key={i}
+          className="cursor-dot"
+          ref={(el) => (dotsRef.current[i] = el)}
+        />
+      ))}
     </>
-  )
+  );
 }

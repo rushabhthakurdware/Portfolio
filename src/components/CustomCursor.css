@@ -1,0 +1,27 @@
+/* ===== CUSTOM CURSOR ===== */
+* {
+  cursor: none;
+}
+
+.cursor-dot {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  transform: translate(-50%, -50%);
+
+  background: #ec8d96;
+
+  z-index: 999999;
+
+  will-change: transform;
+
+  box-shadow:
+    0 0 8px rgba(236, 141, 150, 0.7),
+    0 0 22px rgba(236, 141, 150, 0.35);
+}

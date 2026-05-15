@@ -23,25 +23,26 @@ export default function Contact() {
         </p>
 
         <motion.a
-          href="mailto:rushabh@example.com"
+          href="mailto:rushabhthakurdware@gmail.com"
           className="contact-email"
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.98 }}
         >
-          <FiMail /> rushabh@example.com
+          <FiMail /> rushabhthakurdware@gmail.com
         </motion.a>
 
         <div className="contact-socials">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Instagram">
+          <a href="https://www.instagram.com/rushabh_thakurdware?utm_source=qr&igsh=MTg5OHJmaHBrZGNpdQ%3D%3D" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Instagram">
             <FaInstagram />
           </a>
           <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn">
             <FaLinkedinIn />
           </a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub">
+          <a href="https://github.com/rushabhthakurdware" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub">
             <FaGithub />
           </a>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Twitter">
+          
+          <a href="https://twitter.com/rushabhthakurdware" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Twitter">
             <FaTwitter />
           </a>
         </div>

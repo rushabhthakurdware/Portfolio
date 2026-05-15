@@ -1,0 +1,13 @@
+/* ===== FOOTER ===== */
+.footer {
+  padding: 2rem clamp(2rem, 8vw, 8rem);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-left { font-family: var(--font-mono); letter-spacing: 0.05em; }
+.footer-right { font-family: var(--font-mono); letter-spacing: 0.05em; }

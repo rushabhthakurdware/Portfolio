@@ -1,76 +1,165 @@
-import { motion } from 'framer-motion'
-import { FiCode, FiLayout, FiZap, FiLayers } from 'react-icons/fi'
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FiCode, FiLayout, FiZap, FiLayers } from "react-icons/fi";
+import "./About.css";
+
+import Sphere from "./Sphere";
+import Torus from "./Torus";
+import Cube from "./Cube";
+import Koratom_2 from "./Koratom_2";
+import Nueral_net_1 from "./Nueral_net_1";
+import Inryoku_rainbow_torus from "./Inryoku_rainbow_torus";
+gsap.registerPlugin(ScrollTrigger);
 
 const cards = [
   {
     icon: <FiCode />,
-    title: 'Clean Code',
-    desc: 'Writing scalable, maintainable code with modern architectures and best practices that stand the test of time.'
+    title: "Clean Code",
+    desc: "Writing scalable, maintainable code with modern architectures and best practices.",
   },
   {
     icon: <FiLayout />,
-    title: 'UI/UX Design',
-    desc: 'Crafting pixel-perfect interfaces with intuitive user experiences that delight and engage every visitor.'
+    title: "UI/UX Design",
+    desc: "Crafting pixel-perfect interfaces with intuitive user experiences.",
   },
   {
     icon: <FiZap />,
-    title: 'Performance',
-    desc: 'Optimizing every millisecond — fast load times, smooth animations, and responsive interactions across all devices.'
+    title: "Performance",
+    desc: "Fast load times, smooth animations, and responsive interactions.",
   },
   {
     icon: <FiLayers />,
-    title: '3D & Motion',
-    desc: 'Bringing interfaces to life with immersive 3D elements, fluid animations, and interactive visual storytelling.'
-  }
-]
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.15 }
-  }
-}
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 60 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
-  }
-}
+    title: "3D & Motion",
+    desc: "Immersive 3D elements, fluid animations, and interactive visual storytelling.",
+  },
+];
 
 export default function About() {
-  return (
-    <section className="section about" id="about">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.8 }}
-      >
-        <p className="section-label">What Sets Me Apart</p>
-        <h2 className="section-title">
-          Bring your<br />
-          <span style={{ color: 'var(--accent)' }}>Imagination</span> into reality
-        </h2>
-      </motion.div>
+  const sectionRef = useRef(null);
+  const cardsRef = useRef([]);
+  const patternsRef = useRef([]);
 
-      <motion.div
-        className="about-grid"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-100px' }}
-      >
-        {cards.map((card, i) => (
-          <motion.div key={i} className="about-card" variants={cardVariants}>
-            <div className="about-card-icon">{card.icon}</div>
-            <h3>{card.title}</h3>
-            <p>{card.desc}</p>
-          </motion.div>
-        ))}
-      </motion.div>
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.set(cardsRef.current, {
+        opacity: 0,
+        x: "-120vw",
+        position: "absolute",
+      });
+
+      gsap.set(cardsRef.current[0], {
+        opacity: 1,
+        x: 0,
+      });
+
+      gsap.set(patternsRef.current, {
+        opacity: 0,
+        scale: 0.85,
+        position: "absolute",
+        inset: 0,
+      });
+
+      gsap.set(patternsRef.current[0], {
+        opacity: 1,
+        scale: 1,
+      });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "+=4200",
+          scrub: 1,
+          pin: true,
+        },
+      });
+
+      cards.forEach((_, index) => {
+        if (index !== 0) {
+          tl.to(cardsRef.current[index - 1], {
+            opacity: 0,
+            x: "120vw",
+            duration: 1,
+          });
+
+          tl.fromTo(
+            cardsRef.current[index],
+            {
+              opacity: 0,
+              x: "-120vw",
+            },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 1,
+            },
+            "<"
+          );
+
+          tl.to(
+            patternsRef.current[index - 1],
+            {
+              opacity: 0,
+              scale: 0.85,
+              duration: 0.8,
+            },
+            "<"
+          );
+
+          tl.to(
+            patternsRef.current[index],
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.8,
+            },
+            "<"
+          );
+        }
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section className="about-pin-section" id="about" ref={sectionRef}>
+      <div className="about-left">
+        <div className="cards-stack">
+          {cards.map((card, index) => (
+            <div
+              className="about-reveal-card"
+              key={index}
+              ref={(el) => (cardsRef.current[index] = el)}
+            >
+              <div className="about-card-icon">{card.icon}</div>
+              <h3>{card.title}</h3>
+              <p>{card.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="about-right">
+        <div className="pattern-scene">
+          <div ref={(el) => (patternsRef.current[0] = el)}>
+            <Cube />
+          </div>
+
+          <div ref={(el) => (patternsRef.current[1] = el)}>
+            <Nueral_net_1 />
+          </div>
+
+          <div ref={(el) => (patternsRef.current[2] = el)}>
+            <Koratom_2 />
+          </div>
+
+          <div ref={(el) => (patternsRef.current[3] = el)}>
+            <Inryoku_rainbow_torus />
+          </div>
+        </div>
+      </div>
     </section>
-  )
+  );
 }

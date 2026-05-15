@@ -11,7 +11,8 @@ import Manifesto from './components/Manifesto'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { AnimatePresence } from 'framer-motion'
-
+import Imagination from './components/Imagination'
+import ParticleBackground from "./components/ParticleBackground";
 export default function App() {
   const [loaded, setLoaded] = useState(false)
 
@@ -24,13 +25,27 @@ export default function App() {
     }
   }, [loaded])
 
+  useEffect(() => {
+  const moveGlow = (e) => {
+    document.body.style.setProperty("--mx", `${e.clientX}px`);
+    document.body.style.setProperty("--my", `${e.clientY}px`);
+  };
+
+  window.addEventListener("mousemove", moveGlow);
+
+  return () => {
+    window.removeEventListener("mousemove", moveGlow);
+  };
+}, []);
   return (
     <>
+    <ParticleBackground />
+
       <CustomCursor />
       <div className="noise" />
-      
+              {/* Changed 'loading' to '!loaded' and setLoaded to 'true' on completion */}
+
       <AnimatePresence mode="wait">
-        {/* Changed 'loading' to '!loaded' and setLoaded to 'true' on completion */}
         {!loaded && (
           <Preloader key="preloader" onComplete={() => setLoaded(true)} />
         )}
@@ -38,21 +53,25 @@ export default function App() {
 
       <AnimatePresence>
         {loaded && (
-          <>
-            <Navbar />
-            <main>
-              <div style={{ position: 'relative' }}>
-                <Hero />
-                <Scene3D />
-              </div>
-              <Marquee />
-              <About />
-              <Projects />
-              <Manifesto />
-              <Contact />
-            </main>
-            <Footer />
-          </>
+          <div className="site-content">
+  <Navbar />
+
+  <main>
+    <div style={{ position: "relative" }}>
+      <Hero />
+      <Scene3D />
+    </div>
+
+    <Marquee />
+    <About />
+    <Imagination />
+    <Projects />
+    <Manifesto />
+    <Contact />
+  </main>
+
+  <Footer />
+</div>
         )}
       </AnimatePresence>
     </>
