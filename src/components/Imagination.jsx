@@ -19,6 +19,13 @@ const icons = [
   { src: "/images/p11.webp", className: "icon" },
   { src: "/images/p12.webp", className: "icon" },
   { src: "/images/vite.webp", className: "icon" },
+  { src: "/images/p13.png", className: "icon" },
+  { src: "/images/p14.png", className: "icon" },
+
+  { src: "/images/p15.png", className: "icon" },
+  { src: "/images/p16.png", className: "icon" },
+
+
 ];
 
 export default function Imagination() {
@@ -124,7 +131,7 @@ export default function Imagination() {
       <h1 style={{ textAlign: "center" }}>
   <span>WANT TO KNOW MY TECHNICAL STACK</span><br />
 
-  <span style={{ color: "#eb8e97", display: "block", marginTop: "8px" }}>
+  <span style={{ color: "#ff3b3b", display: "block", marginTop: "8px" }}>
 
     SEE THE TECH FALL!</span>
 

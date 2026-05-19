@@ -29,7 +29,7 @@ display: flex;
   box-shadow:
     0 0 80px rgba(0,0,0,0.6),
     inset 0 0 60px rgba(255,255,255,0.02);
-    background: linear-gradient(135deg, #000000 0%, #1a0608 0%, #eb8e97 100%);
+    background: linear-gradient(135deg, #110f4a 0%, #110f4a 0%, #ff3b3b 100%);
 }
 
 .overlay {

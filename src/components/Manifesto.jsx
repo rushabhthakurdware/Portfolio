@@ -5,22 +5,22 @@ const items = [
   {
     title: "MOTION",
     sub: "THAT MATTERS",
-    image: "/images/claude.webp",
+    image: "/OIP.webp",
   },
   {
     title: "SCALABLE",
     sub: "ARCHITECTURE",
-    image: "/images/p2.webp",
+    image: "/scalable.jpg",
   },
   {
     title: "EMOTIONAL",
     sub: "INTERFACES",
-    image: "/images/p7.webp",
+    image: "/emotional.webp",
   },
   {
     title: "AI-DRIVEN",
     sub: "LOGIC",
-    image: "/images/p10.webp",
+    image: "/ai.webp",
   },
 ];
 

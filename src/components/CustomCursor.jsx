@@ -27,14 +27,14 @@ export default function CustomCursor() {
     let frame;
 
     const animate = () => {
-      positions[0].x = lerp(positions[0].x, mouseX, 0.22);
-      positions[0].y = lerp(positions[0].y, mouseY, 0.22);
+      positions[0].x = lerp(positions[0].x, mouseX, 0.42);
+      positions[0].y = lerp(positions[0].y, mouseY, 0.42);
 
       for (let i = 1; i < TRAIL; i++) {
         positions[i].x = lerp(
           positions[i].x,
           positions[i - 1].x,
-          0.32
+          0.5
         );
 
         positions[i].y = lerp(

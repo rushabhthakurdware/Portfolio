@@ -170,3 +170,23 @@ filter: blur(2px);
 
   user-select: none;
 }
+
+.project-image-stack {
+  width: 360px;
+  height: 430px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255,255,255,0.04);
+}
+
+.project-image-stack img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 8px;
+}

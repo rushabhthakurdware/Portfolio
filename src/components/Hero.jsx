@@ -5,46 +5,12 @@ import { FaLinkedinIn, FaGithub } from 'react-icons/fa'
 import { SiLeetcode } from 'react-icons/si'
 import gsap from 'gsap'
 import './Hero.css'
-
+import HeroReveal from "./HeroReveal";
 export default function Hero() {
   const titleRef = useRef(null)
   const heroRef = useRef(null)
-  const photoRef = useRef(null)
 
-  const handlePhotoMove = (e) => {
-    const photo = photoRef.current
-    if (!photo) return
-
-    const rect = photo.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-
-    const centerX = rect.width / 2
-    const centerY = rect.height / 2
-
-    const rotateX = ((y - centerY) / centerY) * -10
-    const rotateY = ((x - centerX) / centerX) * 10
-
-    gsap.to(photo, {
-      rotateX,
-      rotateY,
-      scale: 1.05,
-      duration: 0.4,
-      ease: 'power3.out',
-      transformPerspective: 900,
-      transformOrigin: 'center',
-    })
-  }
-
-  const handlePhotoLeave = () => {
-    gsap.to(photoRef.current, {
-      rotateX: 0,
-      rotateY: 0,
-      scale: 1,
-      duration: 0.6,
-      ease: 'elastic.out(1, 0.4)',
-    })
-  }
+  
 
   useEffect(() => {
     const tl = gsap.timeline({ delay: 2.6 })
@@ -53,9 +19,9 @@ export default function Hero() {
     if (lines) {
       tl.to(lines, {
         y: 0,
-        duration: 1,
-        ease: 'power4.out',
-        stagger: 0.12,
+        duration: 0.65,
+        ease: 'power2.out',
+        stagger: 0.06,
       })
     }
 
@@ -65,7 +31,7 @@ export default function Hero() {
     if (roleFills) {
       tl.fromTo(
         roleFills,
-        { y: 80, opacity: 0 },
+        { y: 30, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.9, ease: 'power4.out', stagger: 0.1 },
         '-=0.6'
       )
@@ -115,7 +81,7 @@ export default function Hero() {
           className="hero-socials"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 3.8, duration: 0.6 }}
+          transition={{ delay: 1.4, duration: 0.6 }}
         >
           <a href="https://leetcode.com/u/SppaIy3jR2/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LeetCode">
             <SiLeetcode />
@@ -126,6 +92,7 @@ export default function Hero() {
           <a href="https://github.com/rushabhthakurdware" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub">
             <FaGithub />
           </a>
+          
         </motion.div>
       </div>
 
@@ -133,25 +100,13 @@ export default function Hero() {
         className="hero-center"
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 2.8, duration: 1.2 }}
+       transition={{
+                delay: 1,
+                duration: 0.7,
+                ease: "easeOut"
+}}
       >
-        <div
-          className="hero-photo-wrapper"
-          ref={photoRef}
-          onMouseMove={handlePhotoMove}
-          onMouseLeave={handlePhotoLeave}
-        >
-          <div className="hero-photo-glow" />
-
-          <img src="/RC1-removebg-preview.png" className="hero-rgb hero-rgb-red" alt="" />
-          <img src="/RC1-removebg-preview.png" className="hero-rgb hero-rgb-cyan" alt="" />
-
-          <img
-            src="/RC1-removebg-preview.png"
-            alt="Rushabh"
-            className="hero-photo"
-          />
-        </div>
+        <HeroReveal />
       </motion.div>
 
       <div className="hero-right">

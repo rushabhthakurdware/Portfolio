@@ -9,7 +9,7 @@
   display: grid;
   grid-template-columns: 1.1fr minmax(240px, 340px) 1.4fr;
   align-items: center;
-  padding: 6rem clamp(2rem, 4vw, 4rem) 3rem;
+  padding: 3rem clamp(2rem, 4vw, 4rem) 3rem;
   gap: clamp(1rem, 2.5vw, 2.5rem);
   overflow: hidden;
 }
@@ -106,7 +106,7 @@
 }
 
 .status-value .accent-text {
-  color: var(--accent);
+  color: #c8ff00dd;
   font-weight: 600;
 }
 
@@ -629,4 +629,27 @@
 
 .line1{
   font-size: large;
+}
+
+.hero-reveal-wrapper {
+  width: 660px;
+  height: 620px;
+
+  position: relative;
+
+  margin-left: 40px;
+  border-radius: 28px;
+
+  overflow: hidden;
+
+  position: relative;
+
+ 
+
+  background: transparent;
+}
+
+.hero-reveal-wrapper canvas {
+  width: 100% !important;
+  height: 100% !important;
 }

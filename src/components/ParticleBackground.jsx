@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 export default function ParticleBackground() {
   const canvasRef = useRef(null);
 
+  
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
@@ -18,7 +19,7 @@ export default function ParticleBackground() {
       const W = canvas.width;
       const H = canvas.height;
 
-      const count = Math.floor((W * H) / 9000);
+      const count = Math.floor((W * H) / 26000);
 
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * W,
@@ -36,40 +37,51 @@ export default function ParticleBackground() {
     }
 
     function drawBackground() {
-      const W = canvas.width;
-      const H = canvas.height;
+  const W = canvas.width;
+  const H = canvas.height;
+  const isMobile = window.innerWidth <= 768;
 
-      const bg = ctx.createRadialGradient(
-        W * 0.4,
-        H * 0.4,
-        0,
-        W * 0.5,
-        H * 0.5,
-        W * 0.9
-      );
+  const bg = ctx.createRadialGradient(
+    W * 0.4,
+    H * 0.4,
+    0,
+    W * 0.5,
+    H * 0.5,
+    W * 0.9
+  );
 
-      bg.addColorStop(0, "#1a0b11");
-      bg.addColorStop(0.55, "#0d0508");
-      bg.addColorStop(1, "#050505");
+  if (isMobile) {
+    bg.addColorStop(0, "#160101");
+    bg.addColorStop(0.55, "#030308");
+    bg.addColorStop(1, "#010414");
+  } else {
+    bg.addColorStop(0, "#330202");
+    bg.addColorStop(0.55, "#05010b");
+    bg.addColorStop(1, "#040b46");
+  }
 
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
 
-      const glow = ctx.createRadialGradient(
-        W * 0.35,
-        H * 0.38,
-        0,
-        W * 0.35,
-        H * 0.38,
-        W * 0.45
-      );
+  const glow = ctx.createRadialGradient(
+    W * 0.35,
+    H * 0.38,
+    0,
+    W * 0.35,
+    H * 0.38,
+    W * 0.45
+  );
 
-      glow.addColorStop(0, "rgba(236,141,150,0.08)");
-      glow.addColorStop(1, "rgba(236,141,150,0)");
+  glow.addColorStop(
+    0,
+    isMobile ? "rgba(255,59,59,0.025)" : "rgba(255,59,59,0.08)"
+  );
 
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, W, H);
-    }
+  glow.addColorStop(1, "rgba(255,59,59,0)");
+
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+}
 
     function animate() {
       const W = canvas.width;
@@ -104,8 +116,8 @@ export default function ParticleBackground() {
           r * 7
         );
 
-        g.addColorStop(0, `rgba(236,141,150,${p.alpha * 0.5})`);
-        g.addColorStop(1, "rgba(236,141,150,0)");
+        g.addColorStop(0, `rgba(255,59,59,${p.alpha * 0.5})`);
+        g.addColorStop(1, "rgba(255,59,59,0)");
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, r * 7, 0, Math.PI * 2);
@@ -116,7 +128,7 @@ export default function ParticleBackground() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
 
-        ctx.fillStyle = `rgba(236,141,150,${p.alpha})`;
+        ctx.fillStyle = `rgba(255,59,59,${p.alpha})`;
 
         ctx.fill();
       }
@@ -132,6 +144,8 @@ export default function ParticleBackground() {
       resize();
       initParticles();
     });
+
+    
 
   }, []);
 

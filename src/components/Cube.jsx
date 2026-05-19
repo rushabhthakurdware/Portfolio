@@ -77,14 +77,34 @@ export default function App() {
     inset: 0,
     background: "transparent",
   }}
->      <Canvas camera={{ position: [0, 0, 100], fov: 60 }}>
-        {/* <fog attach="fog" args={['#000000', 0.01]} /> */}
-        <ParticleSwarm />
-        <OrbitControls autoRotate={true} />
-        <Effects disableGamma>
-            <unrealBloomPass threshold={0} strength={1.8} radius={0.4} />
-        </Effects>
-      </Canvas>
+>      <Canvas
+  camera={{ position: [0, 0, 100], fov: 60 }}
+
+  dpr={[1, 1.1]}
+
+  gl={{
+    antialias: false,
+    powerPreference: "high-performance",
+    alpha: true,
+  }}
+>
+  <ParticleSwarm />
+
+  <OrbitControls
+    autoRotate
+    autoRotateSpeed={3}
+    enableZoom={false}
+    enablePan={false}
+  />
+
+  <Effects disableGamma>
+    <unrealBloomPass
+      threshold={0.15}
+      strength={0.45}
+      radius={0.12}
+    />
+  </Effects>
+</Canvas>
     </div>
   );
 }

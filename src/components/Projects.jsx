@@ -105,31 +105,31 @@ gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
   {
-    name: "Sunshine",
-    image: "/images/chatgpt.webp",
+    name: "STUDENT PORTAL",
+    image: "/student.webp",
     tags: ["React", "GSAP", "UI/UX"],
-    desc: "A modern animated landing page with smooth interactions and clean visual storytelling.",
+    desc: "A dynamic student portal with engaging animations, intuitive navigation, and a modern design.",
     url: "#",
   },
   {
-    name: "BOLA HMC",
-    image: "/images/p1.webp",
+    name: "SMART ATTENDANCE SYSTEM",
+    image: "/attendance.jpeg",
     tags: ["Next.js", "Three.js", "Design"],
-    desc: "A premium web experience using 3D visuals, modern layout, and interactive design.",
+    desc: "An innovative attendance system leveraging facial recognition and 3D visualization for seamless tracking.",
     url: "#",
   },
   {
-    name: "Netify",
-    image: "/images/p2.webp",
+    name: "CROWDSOURCING PLATFORM",
+    image: "/cih.png",
     tags: ["TypeScript", "Node.js", "API"],
     desc: "A full-stack application focused on fast APIs, clean architecture, and scalability.",
     url: "#",
   },
   {
-    name: "ClipQuest",
-    image: "/images/p6.webp",
+    name: "SQL SCHOLAR",
+    image: "/sqlL.jpeg",
     tags: ["React", "AI", "Video"],
-    desc: "An AI-powered video platform with smart processing and a smooth user experience.",
+    desc: "An AI-powered SQL learning platform with interactive lessons, real-time feedback, and engaging content.",
     url: "#",
   },
 ];
@@ -151,25 +151,25 @@ export default function Projects() {
       });
 
       gsap.set(nameRefs.current, {
-  opacity: 0,
-  x: -120,
-  position: "absolute",
-});
+        opacity: 0,
+        x: -120,
+        position: "absolute",
+      });
 
       gsap.set(infoRefs.current, {
-  opacity: 0,
-  x: 120,
-  position: "absolute",
-});
-gsap.set(bgTextRefs.current, {
-  opacity: 0,
-  x: "-120vw",
-  position: "absolute",
-});
-gsap.set(bgTextRefs.current[0], {
-  opacity: 0.08,
-  x: 0,
-});
+        opacity: 0,
+        x: 120,
+        position: "absolute",
+      });
+      gsap.set(bgTextRefs.current, {
+        opacity: 0,
+        x: "-120vw",
+        position: "absolute",
+      });
+      gsap.set(bgTextRefs.current[0], {
+        opacity: 0.08,
+        x: 0,
+      });
 
       gsap.set(imageRefs.current[0], {
         opacity: 1,
@@ -178,21 +178,21 @@ gsap.set(bgTextRefs.current[0], {
       });
 
       gsap.set(nameRefs.current[0], {
-  opacity: 1,
-  x: 0,
-});
+        opacity: 1,
+        x: 0,
+      });
 
-     gsap.set(infoRefs.current[0], {
-  opacity: 1,
-  x: 0,
-});
+      gsap.set(infoRefs.current[0], {
+        opacity: 1,
+        x: 0,
+      });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: `+=${projects.length * 1000}`,
-          scrub: 1,
+          end: `+=${projects.length * 450}`,
+          scrub: 0.25,
           pin: true,
         },
       });
@@ -200,30 +200,30 @@ gsap.set(bgTextRefs.current[0], {
       projects.forEach((_, index) => {
         if (index !== 0) {
           tl.to(
-  bgTextRefs.current[index - 1],
-  {
-    opacity: 0,
-    x: "120vw",
-    duration: 1.2,
-    ease: "power3.inOut",
-  },
-  index
-);
+            bgTextRefs.current[index - 1],
+            {
+              opacity: 0,
+              x: "120vw",
+              duration: 0.45,
+              ease: "power3.inOut",
+            },
+            index,
+          );
 
-tl.fromTo(
-  bgTextRefs.current[index],
-  {
-    opacity: 0,
-    x: "-120vw",
-  },
-  {
-    opacity: 0.08,
-    x: 0,
-    duration: 1.2,
-    ease: "power3.inOut",
-  },
-  index
-);
+          tl.fromTo(
+            bgTextRefs.current[index],
+            {
+              opacity: 0,
+              x: "-120vw",
+            },
+            {
+              opacity: 0.08,
+              x: 0,
+              duration: 1.2,
+              ease: "power3.inOut",
+            },
+            index,
+          );
 
           tl.to(
             imageRefs.current[index - 1],
@@ -233,28 +233,28 @@ tl.fromTo(
               y: -40,
               duration: 1.2,
             },
-            index
+            index,
           );
 
           tl.to(
-  nameRefs.current[index - 1],
-  {
-    opacity: 0,
-    x: -120,
-    duration: 1.2,
-  },
-  index
-);
+            nameRefs.current[index - 1],
+            {
+              opacity: 0,
+              x: -120,
+              duration: 1.2,
+            },
+            index,
+          );
 
-         tl.to(
-  infoRefs.current[index - 1],
-  {
-    opacity: 0,
-    x: 120,
-    duration: 1.2,
-  },
-  index
-);
+          tl.to(
+            infoRefs.current[index - 1],
+            {
+              opacity: 0,
+              x: 120,
+              duration: 1.2,
+            },
+            index,
+          );
 
           tl.to(
             imageRefs.current[index],
@@ -264,30 +264,30 @@ tl.fromTo(
               y: 0,
               duration: 1.2,
             },
-            index
+            index,
           );
 
           tl.to(
-  nameRefs.current[index],
-  {
-    opacity: 1,
-    x: 0,
-    duration: 1.2,
-    ease: "power3.out",
-  },
-  index
-);
+            nameRefs.current[index],
+            {
+              opacity: 1,
+              x: 0,
+              duration: 1.2,
+              ease: "power3.out",
+            },
+            index,
+          );
 
           tl.to(
-  infoRefs.current[index],
-  {
-    opacity: 1,
-    x: 0,
-    duration: 1.2,
-    ease: "power3.out",
-  },
-  index
-);
+            infoRefs.current[index],
+            {
+              opacity: 1,
+              x: 0,
+              duration: 1.2,
+              ease: "power3.out",
+            },
+            index,
+          );
         }
       });
     }, sectionRef);
@@ -298,16 +298,16 @@ tl.fromTo(
   return (
     <section className="artwork-section" id="work" ref={sectionRef}>
       <div className="bg-project-stack">
-  {projects.map((_, index) => (
-    <h1
-      key={index}
-      ref={(el) => (bgTextRefs.current[index] = el)}
-      className="bg-project-text"
-    >
-      PROJECT #{index + 1}
-    </h1>
-  ))}
-</div>
+        {projects.map((_, index) => (
+          <h1
+            key={index}
+            ref={(el) => (bgTextRefs.current[index] = el)}
+            className="bg-project-text"
+          >
+            PROJECT #{index + 1}
+          </h1>
+        ))}
+      </div>
 
       <div className="artwork-left">
         <p className="section-label">The Artworks</p>
@@ -356,9 +356,9 @@ tl.fromTo(
                 ))}
               </div>
 
-              <a href={project.url} className="project-link">
+              {/* <a href={project.url} className="project-link">
                 Visit Site <FiExternalLink />
-              </a>
+              </a> */}
             </div>
           ))}
         </div>

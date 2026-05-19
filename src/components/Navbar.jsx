@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion } from "framer-motion";
 
 export default function Navbar() {
   return (
@@ -21,8 +21,12 @@ export default function Navbar() {
         <a href="#about">About</a>
         <a href="#work">Work</a>
         <a href="#manifesto">Manifesto</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+          Resume
+        </a>{" "}
         <a href="#contact">Contact</a>
+        
       </div>
     </motion.nav>
-  )
+  );
 }

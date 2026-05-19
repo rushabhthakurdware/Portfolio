@@ -44,7 +44,7 @@ export default function About() {
     const ctx = gsap.context(() => {
       gsap.set(cardsRef.current, {
         opacity: 0,
-        x: "-120vw",
+        x: "-40vw",
         position: "absolute",
       });
 
@@ -69,8 +69,8 @@ export default function About() {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: "+=4200",
-          scrub: 1,
+          end: `+=${cards.length * 450}`,
+          scrub: 0.25,
           pin: true,
         },
       });
@@ -79,22 +79,22 @@ export default function About() {
         if (index !== 0) {
           tl.to(cardsRef.current[index - 1], {
             opacity: 0,
-            x: "120vw",
-            duration: 1,
+            x: "40vw",
+            duration: 0.45,
           });
 
           tl.fromTo(
             cardsRef.current[index],
             {
               opacity: 0,
-              x: "-120vw",
+              x: "-40vw",
             },
             {
               opacity: 1,
               x: 0,
-              duration: 1,
+              duration: 0.45,
             },
-            "<"
+            "<",
           );
 
           tl.to(
@@ -104,7 +104,7 @@ export default function About() {
               scale: 0.85,
               duration: 0.8,
             },
-            "<"
+            "<",
           );
 
           tl.to(
@@ -114,7 +114,7 @@ export default function About() {
               scale: 1,
               duration: 0.8,
             },
-            "<"
+            "<",
           );
         }
       });
@@ -125,6 +125,7 @@ export default function About() {
 
   return (
     <section className="about-pin-section" id="about" ref={sectionRef}>
+      
       <div className="about-left">
         <div className="cards-stack">
           {cards.map((card, index) => (
@@ -143,7 +144,10 @@ export default function About() {
 
       <div className="about-right">
         <div className="pattern-scene">
-          <div ref={(el) => (patternsRef.current[0] = el)}>
+          <div
+            className="pattern-layer"
+            ref={(el) => (patternsRef.current[0] = el)}
+          >
             <Cube />
           </div>
 
